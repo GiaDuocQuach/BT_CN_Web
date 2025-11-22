@@ -1,0 +1,74 @@
+.search-bar-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: .85rem 1.05rem .85rem 2.6rem;
+  font-size: .95rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  transition: var(--transition);
+  outline: none;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  letter-spacing: .3px;
+}
+
+.search-input:hover {
+  border-color: var(--accent);
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring), 0 4px 18px -6px rgba(16, 185, 129, .55);
+}
+
+.search-bar-container::before {
+  content: "";
+  position: absolute;
+  left: .85rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: radial-gradient(circle at 30% 30%, var(--accent) 0%, var(--accent-hover) 80%);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23fff" viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 0 0 16 7.95 7.95 0 0 0 4.9-1.7l4.4 4.4 1.4-1.4-4.4-4.4A7.95 7.95 0 0 0 18 10a8 8 0 0 0-8-8Zm0 2c3.3 0 6 2.7 6 6s-2.7 6-6 6a6 6 0 0 1 0-12Z"/></svg>') center/contain no-repeat;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .75;
+  pointer-events: none;
+}
+
+.clear-search {
+  position: absolute;
+  right: .5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition);
+  line-height: 1;
+}
+
+.clear-search:hover {
+  background: var(--danger);
+  color: var(--text-primary);
+  border-color: var(--danger);
+  box-shadow: 0 4px 14px -4px rgba(239, 68, 68, .6);
+}
